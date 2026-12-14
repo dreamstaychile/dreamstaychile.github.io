@@ -320,444 +320,51 @@
     <h2>Propiedades destacadas</h2>
     <p class="muted" style="margin-bottom:10px">Catálogo actualizado con los anuncios activos de Airbnb.</p>
 
-    <div class="group-nav" id="grupos">
-      <a href="#grp-la-serena">La Serena</a>
-      <a href="#grp-litoral">Litoral Central</a>
-      <a href="#grp-santiago">Santiago</a>
-    </div>
+    <p id="catalog-status" role="status">Cargando alojamientos…</p>
+    <div id="scandi-catalog" class="grid"></div>
+    <noscript>Activa JavaScript para ver los alojamientos disponibles.</noscript>
+    <script>
+      (async () => {
+        const status = document.getElementById('catalog-status');
+        const catalog = document.getElementById('scandi-catalog');
+        const create = (tag, className, label) => {
+          const element = document.createElement(tag);
+          element.className = className;
+          if (label) element.textContent = label;
+          return element;
+        };
 
-    <div class="group-title" id="grp-la-serena">
-      <h3>La Serena</h3>
-      <a class="back-top" href="#grupos">↑ Volver a grupos</a>
-    </div>
+        try {
+          const response = await fetch('https://scandipms.com/api/public/dream-stay-catalog', {
+            signal: AbortSignal.timeout(8000)
+          });
+          if (!response.ok) throw new Error('Catálogo no disponible');
+          const { properties } = await response.json();
+          if (!Array.isArray(properties)) throw new Error('Catálogo inválido');
 
-    <div class="grid">
-      <article class="prop" aria-label="Acogedor departamento a una cuadra del mar" data-property-name="Marina Océano">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="29255877" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/29255877?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Acogedor departamento a una cuadra del mar</div>
-          <div class="prop-city">La Serena</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/29255877" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Acogedor y completamente equipado · La Serena" data-property-name="Firenze 853">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1787131833009405066" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1787131833009405066?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Acogedor y completamente equipado · La Serena</div>
-          <div class="prop-city">La Serena</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1787131833009405066" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="La Serena Playa">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1536540802736895014" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1536540802736895014?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Playa, Piscina y Comodidades</div>
-          <div class="prop-city">La Serena</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1536540802736895014" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="La Serena Playa">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1495766500570058027" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1495766500570058027?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Playa, Central y Cómodo</div>
-          <div class="prop-city">La Serena</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1495766500570058027" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="group-title" id="grp-litoral">
-      <h3>Litoral Central</h3>
-      <a class="back-top" href="#grupos">↑ Volver a grupos</a>
-    </div>
-
-    <div class="grid">
-      <article class="prop" aria-label="Condominio Lagunamar">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1342382177576530441" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1342382177576530441?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Condominio Lagunamar</div>
-          <div class="prop-city">Las Cruces, El Tabo</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1342382177576530441" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-
-      
-
-      <article class="prop" aria-label="Condominio Lagunamar">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1585685202859542804" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1585685202859542804?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Condominio Lagunamar</div>
-          <div class="prop-city">Las Cruces, El Tabo</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1585685202859542804" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Condominio Lagunamar">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1568034830771036046" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1568034830771036046?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Condominio Lagunamar</div>
-          <div class="prop-city">Las Cruces, El Tabo</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1568034830771036046" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Condominio Lagunamar">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1546652275862349669" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1546652275862349669?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Condominio Lagunamar</div>
-          <div class="prop-city">Las Cruces, El Tabo</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1546652275862349669" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Cabaña Laguna Verde">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1309025605678101056" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1309025605678101056?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Cabaña en Laguna Verde</div>
-          <div class="prop-city">Valparaíso</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1309025605678101056" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Cabaña Laguna Verde">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1500991505357078633" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1500991505357078633?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Cabaña en Laguna Verde</div>
-          <div class="prop-city">Valparaíso</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1500991505357078633" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="group-title" id="grp-santiago">
-      <h3>Santiago</h3>
-      <a class="back-top" href="#grupos">↑ Volver a grupos</a>
-    </div>
-
-    <div class="grid">
-      <article class="prop" aria-label="Acogedor y moderno · Cowork · Estadio Nacional" data-property-name="Celia Solar 1701">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1740232108259679536" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1740232108259679536?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Acogedor y moderno · Cowork · Estadio Nacional</div>
-          <div class="prop-city">San Joaquín, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1740232108259679536" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Nuevo · Metro · Vista a la ciudad" data-property-name="Mackenna 803T3">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1737746172931730772" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1737746172931730772?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Nuevo · Metro · Vista a la ciudad</div>
-          <div class="prop-city">Macul, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1737746172931730772" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Laguna en la ciudad · Metro · Acogedor" data-property-name="Laguna Centro 2313">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1785944899618167039" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1785944899618167039?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Laguna en la ciudad · Metro · Acogedor</div>
-          <div class="prop-city">Macul, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1785944899618167039" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Nuevo y cómodo · Excelente ubicación" data-property-name="Eleuterio 914">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1734419757264890235" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1734419757264890235?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Nuevo y cómodo · Excelente ubicación</div>
-          <div class="prop-city">Santiago Centro</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1734419757264890235" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Vista urbana · Metro · Seguridad 24/7" data-property-name="Morandé 811">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1762792586391522298" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1762792586391522298?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Vista urbana · Metro · Seguridad 24/7</div>
-          <div class="prop-city">Santiago Centro</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1762792586391522298" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Macul 1D">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1327869892487118396" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1327869892487118396?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Depto moderno en Macul</div>
-          <div class="prop-city">Macul, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1327869892487118396" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Nuevo departamento cómodo cerca de Metro Camino Agrícola">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1637263144002062089" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1637263144002062089?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Nuevo · Wi-Fi · Metro Camino Agrícola</div>
-          <div class="prop-city">Macul, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1637263144002062089" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Vista espléndida con aire acondicionado y estacionamiento">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1707507395428686180" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1707507395428686180?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Vista Espléndida · A/C · Estacionamiento</div>
-          <div class="prop-city">Macul, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1707507395428686180" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Vista incomparable con aire acondicionado y estacionamiento">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1707469052530408831" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1707469052530408831?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Vista Incomparable · A/C · Estacionamiento</div>
-          <div class="prop-city">Macul, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1707469052530408831" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Depto familiar La Florida">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1184043971058046693" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1184043971058046693?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Depto familiar</div>
-          <div class="prop-city">La Florida, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1184043971058046693" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Departamento familiar con aire acondicionado y estacionamiento">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1650734597365317094" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1650734597365317094?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Aire Acond. · Familiar · Mall · Estacionamiento</div>
-          <div class="prop-city">La Florida, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1650734597365317094" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      
-
-      
-
-      <article class="prop" aria-label="Depto junto al Barrio Lastarria">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1470992035261329061" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1470992035261329061?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Depto junto al Barrio Lastarria</div>
-          <div class="prop-city">Centro, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1470992035261329061" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="El mejor lugar con estacionamiento y Wi-Fi">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1653969816455995925" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1653969816455995925?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">El mejor lugar · Estacionamiento y Wi-Fi</div>
-          <div class="prop-city">Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1653969816455995925" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Aire acondicionado cerca del Estadio Nacional">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1623208635320673580" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1623208635320673580?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Aire Acond. · Estadio Nacional · Estacionamiento</div>
-          <div class="prop-city">Ñuñoa, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1623208635320673580" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Nuevo departamento cómodo cerca del estadio con estacionamiento gratis">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1691659317658848178" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1691659317658848178?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Nuevo · Estadio · Estacionamiento gratis</div>
-          <div class="prop-city">Ñuñoa, Santiago</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1691659317658848178" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Isla de Maipo">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1490971065097123207" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1490971065097123207?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Cabaña de Campo</div>
-          <div class="prop-city">Isla de Maipo</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1490971065097123207" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prop" aria-label="Isla de Maipo 2">
-        <div class="airbnb-box">
-          <div class="airbnb-embed-frame" data-id="1490996653386888194" data-view="home" data-hide-price="true">
-            <a href="https://www.airbnb.cl/rooms/1490996653386888194?source=embed_widget">Ver en Airbnb</a>
-          </div>
-        </div>
-        <div class="prop-body">
-          <div class="prop-title">Cabañita de Campo</div>
-          <div class="prop-city">Isla de Maipo</div>
-          <div class="prop-actions">
-            <a class="chip chip-primary" href="https://www.airbnb.cl/rooms/1490996653386888194" target="_blank" rel="nofollow noopener">Reservar</a>
-          </div>
-        </div>
-      </article>
-    </div>
+          const cards = document.createDocumentFragment();
+          for (const property of properties) {
+            if (typeof property?.airbnbId !== 'string' || !/^[0-9]+$/.test(property.airbnbId)) continue;
+            const url = 'https://www.airbnb.cl/rooms/' + property.airbnbId;
+            const card = create('article', 'prop');
+            const body = create('div', 'prop-body');
+            const link = create('a', 'chip chip-primary', 'Reservar en Airbnb');
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            const actions = create('div', 'prop-actions');
+            actions.append(link);
+            body.append(create('h3', 'prop-title', property.title), create('p', 'prop-city', property.commune), actions);
+            card.append(body);
+            cards.append(card);
+          }
+          catalog.replaceChildren(cards);
+          status.textContent = catalog.childElementCount ? '' : 'Por el momento no hay alojamientos en el catálogo.';
+        } catch {
+          status.textContent = 'No pudimos cargar el catálogo. Puedes consultar nuestro perfil de Airbnb.';
+        }
+      })();
+    </script>
 
     <div style="text-align:center;margin-top:16px">
       <a class="btn btn-primary" href="https://www.airbnb.cl/users/show/666423154" target="_blank" rel="nofollow noopener">Ver perfil completo en Airbnb</a>
